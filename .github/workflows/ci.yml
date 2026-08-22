@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sintaxe do auditor
+        run: bash -n scripts/audit.sh
+
+      - name: Frontmatter do SKILL.md
+        run: |
+          head -1 SKILL.md | grep -q '^---$' || { echo "SKILL.md sem frontmatter"; exit 1; }
+          grep -q '^name: web-producao$' SKILL.md || { echo "campo name ausente/incorreto"; exit 1; }
+          grep -q '^description: ' SKILL.md || { echo "campo description ausente"; exit 1; }
+
+      - name: Referências citadas existem
+        run: |
+          falhou=0
+          for ref in $(grep -oE 'references/[a-z0-9-]+\.md' SKILL.md README.md | sort -u); do
+            [ -f "$ref" ] || { echo "referência quebrada: $ref"; falhou=1; }
+          done
+          exit $falhou
+
+      - name: Auditor roda de ponta a ponta
+        run: bash scripts/audit.sh . || true
