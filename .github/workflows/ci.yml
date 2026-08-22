@@ -23,7 +23,7 @@ jobs:
       - name: Referências citadas existem
         run: |
           falhou=0
-          for ref in $(grep -oE 'references/[a-z0-9-]+\.md' SKILL.md README.md | sort -u); do
+          for ref in $(grep -ohE 'references/[a-z0-9-]+\.md' SKILL.md README.md | sort -u); do
             [ -f "$ref" ] || { echo "referência quebrada: $ref"; falhou=1; }
           done
           exit $falhou
