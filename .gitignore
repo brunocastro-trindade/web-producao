@@ -1,0 +1,27 @@
+# ambiente
+.env
+.env.*
+!.env.example
+
+# dependências e build
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+
+# hosts e ferramentas
+.vercel/
+.netlify/
+.supabase/
+*.log
+coverage/
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
